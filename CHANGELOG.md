@@ -7,6 +7,16 @@ While in `0.x`, minor version bumps may include breaking changes.
 
 ## [Unreleased]
 
+## [0.14.0] - 2026-12-15
+
+### Added
+
+- **A prescription can give some sets their own numbers.** `SetOverride` (`set`, counted from 1 and meaning the round inside a superset or circuit, plus optional `weight`, `reps` and `rpe`) and `CompactPrescription.setOverrides`, so a recent session's top set and back-off sets reach the AI as data. A value an override leaves out, or gives as null, is the base prescription's. Additive and optional: a reader that ignores it sees the base on every set.
+
+### Changed
+
+- `ContractVersion` and package version bumped to `0.14.0`.
+
 ## [0.13.0] - 2026-11-21
 
 ### Added

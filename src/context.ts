@@ -205,6 +205,18 @@ export type SameWeekCompletion = Pick<
   'status' | 'completionStatus' | 'sessionRpe' | 'painType'
 >;
 
+/**
+ * One set whose numbers differ from the rest of its prescription. `set` counts
+ * from 1; inside a superset or circuit it is the round. A value left out, or
+ * null, is the base prescription's. Each entry carries at least one value.
+ */
+export interface SetOverride {
+  set: number;
+  weight?: number | string | null;
+  reps?: number | string | null;
+  rpe?: number | null;
+}
+
 export interface CompactPrescription {
   sets?: number | null;
   reps?: number | string | null;
@@ -217,6 +229,8 @@ export interface CompactPrescription {
   distanceMeters?: number | null;
   distanceMiles?: number | null;
   restSeconds?: number | null;
+  /** Sets that differ from the base, at most one per set. */
+  setOverrides?: SetOverride[] | null;
 }
 
 export interface RecentSessionTemplateItem {
