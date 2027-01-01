@@ -61,12 +61,20 @@ export interface Round {
   exercises: ExercisePerformance[];
 }
 
+/** Whether the standard of a pass/fail test was met. */
+export type TestResult = 'passed' | 'not_passed';
+
 /** Session item: standalone exercise, superset, or circuit. */
 export interface PerformanceItem {
   kind: 'exercise' | 'superset' | 'circuit';
   name: string;
   key?: string;
   notes?: string;
+  /**
+   * The result of a test, on a standalone exercise with at least one set.
+   * Absent means none was recorded, never that the test was failed.
+   */
+  testResult?: TestResult;
   sets?: SetEntry[];
   rounds?: Round[];
 }

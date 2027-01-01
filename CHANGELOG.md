@@ -7,6 +7,18 @@ While in `0.x`, minor version bumps may include breaking changes.
 
 ## [Unreleased]
 
+## [0.15.0] - 2027-01-01
+
+### Added
+
+- **An exercise can be a pass/fail test.** `RecentSessionTemplateItem.test` tells the planner that an item was scheduled as a test, `TestResult` (`'passed' | 'not_passed'`) names the two results, and `PerformanceItem.testResult` holds one on a logged exercise. Absent means no result was recorded, never that the test was failed. All optional.
+- **A short session list.** `SessionListParams.view` (`'full' | 'short'`), and `SessionShortListResponse` with its `SessionShortListItem` and `SessionTestStatus`: each session without its content, and each of its tests with the caller's newest result and when it was performed. `SessionListResponse` is unchanged.
+- **A shared rule for when two test names are the same.** `testNameKey` ignores case, spacing, the kind of dash and Unicode compatibility forms, and nothing else, so "C# major scale" and "C major scale" stay two tests. It is for comparing, not a slug.
+
+### Changed
+
+- `ContractVersion` and package version bumped to `0.15.0`.
+
 ## [0.14.0] - 2026-12-15
 
 ### Added

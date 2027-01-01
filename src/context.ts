@@ -238,6 +238,8 @@ export interface RecentSessionTemplateItem {
   name: string;
   link?: string | null;
   prescription?: CompactPrescription | null;
+  /** The item was scheduled as a pass/fail test. Says nothing about whether it was passed. Absent: not a test. */
+  test?: boolean;
   /**
    * Item-level notes, retained so a substituted exercise is visible as a
    * substitution rather than as a one-off entry for a new exercise plus an
