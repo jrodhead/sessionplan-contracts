@@ -33,8 +33,8 @@ built against; **closed vocabularies** as frozen `const` data
 (`WORKSPACE_SAFETY_PROFILES`, `TRAINING_TYPES`, `MODALITIES`, `MOVEMENT_PATTERNS`,
 `MUSCLES`, `EXERCISE_LEVELS`, `LOG_TYPES_BY_TRAINING_TYPE`, `LOG_TYPE_INPUTS`,
 `DISTANCE_MODALITIES`), so every service reads the same list of allowed values; and
-**shared rules** (`inferLogType`), so every service that picks an exercise's log type
-picks the same one.
+**shared rules** (such as `inferLogType` and `testNameKey`), so every service that picks an
+exercise's log type, or matches a result to its test, gets the same answer.
 
 ```ts
 import { ContractVersion } from '@sessionplan/contracts';
@@ -49,7 +49,8 @@ This package is the single source of truth for the API wire contract. It contain
 and a small number of shared rules. A function belongs here only when two or more
 services must reach the same answer and a disagreement would be stored or seen by
 the user, and only if it is pure, synchronous and total, imports nothing outside this
-package, and ships with a case-table test. `inferLogType` is the one such rule today.
+package, and ships with a case-table test. They are `inferLogType`, the distance,
+duration and pace formats (`format`), the recorded-effort rules (`rpe`) and `testNameKey`.
 Runtime builders, validators, parsers of one service's own shapes, and helpers stay
 in the API and its clients.
 
@@ -59,10 +60,11 @@ in the API and its clients.
 | `profile`    | Physical profile + training-context narrative shapes          |
 | `context`    | `GenerationContext` and its nested context blocks             |
 | `workspaces` | Workspace list/detail responses                               |
-| `sessions`   | Session create/update requests and responses                  |
+| `sessions`   | Session create/update requests and responses; the short list  |
 | `logs`       | Performance log content + `PerformanceSummary`                |
 | `exercises`  | Exercise resolution and search responses; the log type rule   |
 | `reports`    | Progress report content and list/detail responses             |
+| `test-name-key` | When two test names mean the same test                     |
 | `health`     | `/health` diagnostics response                                |
 | `public-catalogs` | Public location session catalog responses and provenance |
 

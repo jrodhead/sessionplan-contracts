@@ -2,6 +2,7 @@
  * Session create/update requests and responses.
  */
 import type { JsonValue, SessionScope, PaginationParams, PaginationMeta } from './common.js';
+import type { TestResult } from './logs.js';
 import type { LinkedSessionProvenance } from './public-catalogs.js';
 
 export interface SessionListParams extends PaginationParams {
@@ -22,6 +23,8 @@ export interface SessionListParams extends PaginationParams {
   week?: number;
   type?: string;
   tags?: string;
+  /** `short` answers with `SessionShortListResponse`. Default `full`. */
+  view?: 'full' | 'short';
 }
 
 export interface SessionCreateRequest {
@@ -94,6 +97,31 @@ export type SessionListItem = SessionWithScope & { is_mine: boolean };
 /** List sessions response. */
 export interface SessionListResponse {
   sessions: SessionListItem[];
+  pagination: PaginationMeta;
+}
+
+/** One test in a session, with the caller's newest recorded result. */
+export interface SessionTestStatus {
+  /** The exercise's name in the session. */
+  name: string;
+  /** From the caller's own logs of this session. Null: none recorded, which is not a fail. */
+  result: TestResult | null;
+  /** When that result was performed (ISO 8601). Null when `result` is. */
+  performed_at: string | null;
+}
+
+/** A session in the short list: no content, and the status of each of its tests. */
+export type SessionShortListItem = Pick<
+  SessionListItem,
+  'id' | 'title' | 'session_type' | 'scheduled_for' | 'scope' | 'is_mine'
+> & {
+  /** In session order. Empty when the session has no tests. */
+  tests: SessionTestStatus[];
+};
+
+/** List sessions response when `view` is `short`. */
+export interface SessionShortListResponse {
+  sessions: SessionShortListItem[];
   pagination: PaginationMeta;
 }
 

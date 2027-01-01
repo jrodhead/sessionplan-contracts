@@ -19,7 +19,15 @@ import {
   EXERCISE_TAGS,
   LOG_TYPES_BY_TRAINING_TYPE,
 } from '../src/index.js';
-import type { ExerciseMedia, ExerciseWithScope, SameWeekSession } from '../src/index.js';
+import type {
+  ExerciseMedia,
+  ExerciseWithScope,
+  PerformanceItem,
+  RecentSessionTemplateItem,
+  SameWeekSession,
+  SessionListParams,
+  SessionShortListResponse,
+} from '../src/index.js';
 import packageJson from '../package.json';
 
 // A same-week session written before exercise-taxonomy-by-training-type — no
@@ -147,5 +155,47 @@ describe('exercise media', () => {
     // @ts-expect-error a figure ID is a string
     const bad: ExerciseMedia = { figure: 7 };
     expect(bad).toBeDefined();
+  });
+});
+
+describe('exercise tests', () => {
+  it('a planned item can be a test, and one written before tests existed is still valid', () => {
+    const marked: RecentSessionTemplateItem = { kind: 'exercise', name: 'Four-Bar Loop', test: true };
+    const before: RecentSessionTemplateItem = { kind: 'exercise', name: 'Four-Bar Loop' };
+    expect(marked.test).toBe(true);
+    expect(before.test).toBeUndefined();
+  });
+
+  it('a logged item holds passed, not passed, or nothing', () => {
+    const base: PerformanceItem = { kind: 'exercise', name: 'Four-Bar Loop', sets: [{ set: 1, timeSeconds: 120 }] };
+    const passed: PerformanceItem = { ...base, testResult: 'passed' };
+    const notPassed: PerformanceItem = { ...base, testResult: 'not_passed' };
+    expect([base.testResult, passed.testResult, notPassed.testResult]).toEqual([undefined, 'passed', 'not_passed']);
+    // @ts-expect-error a result is one of two words, not true or false
+    const bad: PerformanceItem = { ...base, testResult: true };
+    expect(bad).toBeDefined();
+  });
+
+  it('the short list gives each test its newest result, and carries no content', () => {
+    const params: SessionListParams = { type: 'Music', view: 'short' };
+    const list: SessionShortListResponse = {
+      sessions: [
+        {
+          id: 's1',
+          title: 'G1',
+          session_type: 'Music',
+          scheduled_for: null,
+          scope: 'private',
+          is_mine: true,
+          tests: [
+            { name: 'Four-Bar Loop', result: 'passed', performed_at: '2027-01-01T10:00:00Z' },
+            { name: 'Chord Changes', result: null, performed_at: null },
+          ],
+        },
+      ],
+      pagination: { page: 1, limit: 50, total: 1, pages: 1 },
+    };
+    expect(params.view).toBe('short');
+    expect(list.sessions[0]).not.toHaveProperty('content');
   });
 });
